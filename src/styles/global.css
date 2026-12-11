@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-teal-deep: #0E5A7A;
+  --color-teal-dark: #093C52;
+  --color-teal-mid: #16759C;
+  --color-mint-soft: #DCF0F7;
+  --color-mint-pale: #F2F9FC;
+  --color-mint-badge: #A4D8EB;
+  --color-ink: #122630;
+  --color-ink-muted: #4C6470;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Smooth circular text spin for the FAMA ENT-HNS seal */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 28s linear infinite;
+}

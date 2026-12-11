@@ -1,0 +1,145 @@
+---
+import { ShieldCheck, Pill, Microscope, Clock, Calendar, Star, MessageCircle } from 'lucide-astro';
+
+const benefits = [
+  {
+    icon: 'shield',
+    title: 'Free Medical Consultations',
+    description:
+      'Download the eGOVPH App, choose FAMA ENT-HNS Medical Clinic as your YAKAP Provider, and visit us for your First Patient Encounter (FPE).',
+  },
+  {
+    icon: 'pill',
+    title: 'Up to ₱20,000/Yr Free Medicines',
+    description:
+      'Qualified patients receive a valid unique prescription under PhilHealth GAMOT for maintenance & essential medicines at YAKAP-accredited pharmacies.',
+  },
+  {
+    icon: 'microscope',
+    title: 'Free Labs & Cancer Screening*',
+    description:
+      'Doctor-assessed laboratories plus free referrals for Colonoscopy, Mammography, Breast & Liver Ultrasound, AFP Test, and Low-Dose Chest CT Scan.',
+  },
+  {
+    icon: 'clock',
+    title: 'In-Clinic & Online Flexibility',
+    description:
+      'Daily doctor schedules are posted on our Facebook Page — choose face-to-face visits at Medicus Bldg. or convenient online consultations.',
+  },
+];
+
+const officialHighlights = [
+  {
+    image: '/images/yakap-gamot.jpg',
+    title: 'PhilHealth YAKAP & GAMOT',
+    caption: '3-step eGOVPH enrollment for up to ₱20,000/yr in free medicines.',
+  },
+  {
+    image: '/images/cancer-screening-tests.jpg',
+    title: '6 Free Cancer Screening Tests*',
+    caption: 'Early detection tests available for registered YAKAP beneficiaries.',
+  },
+  {
+    image: '/images/ekonsulta-radio.jpg',
+    title: 'E-Konsulta mo kay Dok!',
+    caption: 'Every Sunday, 12:00 NN – 1:00 PM live on 98.9 Nice FM & Facebook.',
+  },
+];
+---
+
+<section id="why-us" class="py-20 lg:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-mint-pale px-3.5 py-1.5 rounded-md mb-4">
+        <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+          PhilHealth YAKAP &amp; Clinic Highlights
+        </span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
+        Accessible, Compassionate Care Built for Every Antiqueño
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-ink-muted">
+        As an accredited PhilHealth YAKAP &amp; GAMOT facility, FAMA ENT-HNS Medical Clinic helps
+        you stay protected from illness with free consultations, medicines, and early detection.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+      {benefits.map((item) => (
+        <div class="bg-mint-pale/70 hover:bg-mint-pale rounded-2xl p-6 border border-mint-soft/70 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white text-teal-deep shadow-xs flex items-center justify-center mb-4">
+            {item.icon === 'shield' && <ShieldCheck class="w-5 h-5" />}
+            {item.icon === 'pill' && <Pill class="w-5 h-5" />}
+            {item.icon === 'microscope' && <Microscope class="w-5 h-5" />}
+            {item.icon === 'clock' && <Clock class="w-5 h-5" />}
+          </div>
+          <h3 class="font-sans text-base font-bold text-ink">{item.title}</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-ink-muted">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Official Clinic Program Flyers Showcase -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+      {officialHighlights.map((item) => (
+        <figure class="bg-mint-pale/50 rounded-2xl overflow-hidden border border-mint-soft shadow-xs hover:shadow-md transition-shadow flex flex-col">
+          <div class="aspect-[4/4] bg-white overflow-hidden">
+            <img
+              src={item.image}
+              alt={item.title}
+              class="w-full h-full object-contain bg-white p-2"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="p-4 border-t border-mint-soft/70">
+            <p class="font-sans text-sm font-bold text-ink">{item.title}</p>
+            <p class="text-xs text-ink-muted mt-1">{item.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- Mid-Page PhilHealth YAKAP CTA Banner -->
+    <div class="mt-14 bg-teal-deep rounded-3xl p-8 sm:p-10 lg:p-12 text-white relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-20 w-56 h-56 rounded-full bg-mint-badge/10 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-amber-400/20 text-amber-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+            PhilHealth YAKAP • Para Malayo sa Sakit
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium leading-tight">
+            Choose FAMA ENT-HNS Medical Clinic as Your YAKAP Provider
+          </h3>
+          <p class="mt-3 text-sm sm:text-base text-mint-soft/90">
+            Register on the eGOVPH App or visit us directly at Medicus Bldg., T.A. Fornier St.,
+            Atabay, San Jose, Antique — our clinic staff will walk you through the enrollment and
+            First Patient Encounter process. <span class="text-xs opacity-80">(*Based on doctor's assessment and recommendation.)</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="#appointment"
+            class="inline-flex items-center gap-2 bg-white hover:bg-mint-soft text-teal-deep text-sm font-bold px-6 py-3.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5"
+          >
+            <Calendar class="w-4 h-4" />
+            <span>Schedule Your FPE</span>
+          </a>
+          <a
+            href="https://www.facebook.com/messages/t/61590941371921/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 text-sm font-semibold px-5 py-3.5 rounded-xl transition-all"
+          >
+            <MessageCircle class="w-4 h-4" />
+            <span>Message on FB</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

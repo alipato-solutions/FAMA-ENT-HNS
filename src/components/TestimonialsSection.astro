@@ -1,0 +1,106 @@
+---
+import { Star, Quote, ThumbsUp, ExternalLink } from 'lucide-astro';
+
+const reviews = [
+  {
+    name: 'Joselito Conlu',
+    initials: 'JC',
+    visit: 'Recommends FAMA ENT-HNS Medical Clinic',
+    quote:
+      "FAMA ENT-HNS Medical Clinic provides good service, with approachable and accommodating staff. The clinic has a welcoming environment, and the staff are helpful and attentive to patients' needs. Overall, it is a good place to receive medical care, and I would recommend it to others.",
+  },
+  {
+    name: 'Ronnel Vista',
+    initials: 'RV',
+    visit: 'Recommends FAMA ENT-HNS Medical Clinic',
+    quote:
+      'I highly recommend FAMA ENT-HNS Medical Clinic. The staff are friendly, accommodating, and professional. The service is excellent, and they make patients feel comfortable and well taken care of. Overall, I had a pleasant experience. Thank you for the good service!',
+  },
+  {
+    name: 'Christian Dave Dela Cruz',
+    initials: 'CD',
+    visit: 'Recommends FAMA ENT-HNS Medical Clinic',
+    quote:
+      'Highly recommended. Doctor was kind and explained everything clearly. Staff were accommodating.',
+  },
+  {
+    name: 'Edmar Salvador',
+    initials: 'ES',
+    visit: 'Recommends FAMA ENT-HNS Medical Clinic',
+    quote:
+      'Doc Fama is approachable and thoroughly explained all necessary details, ensuring I had a clear understanding of everything.',
+  },
+  {
+    name: 'Irene Salmorin',
+    initials: 'IS',
+    visit: 'Recommends FAMA ENT-HNS Medical Clinic',
+    quote: 'Good on care and assessment to the client.',
+  },
+  {
+    name: 'Jaime Solanon Loreña Jr',
+    initials: 'JL',
+    visit: 'Recommends FAMA ENT-HNS Medical Clinic',
+    quote: 'Good services and staff are friendly.',
+  },
+];
+---
+
+<section id="reviews" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-mint-pale px-3.5 py-1.5 rounded-md mb-4">
+        <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+          Patient Reviews
+        </span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
+        100% Recommended by Patients Across Antique
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-ink-muted">
+        Real recommendations from 46 verified reviews on the official FAMA ENT-HNS Medical Clinic Facebook Page.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      {reviews.map((review) => (
+        <figure class="bg-mint-pale/60 rounded-3xl p-7 border border-mint-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-mint-soft text-[11px] font-bold text-teal-deep">
+                <ThumbsUp class="w-3.5 h-3.5 fill-teal-deep/15" />
+                <span>Recommends</span>
+              </div>
+              <Quote class="w-7 h-7 text-mint-badge" />
+            </div>
+            <blockquote class="text-sm leading-relaxed text-ink">
+              “{review.quote}”
+            </blockquote>
+          </div>
+
+          <figcaption class="flex items-center gap-3.5 mt-6 pt-5 border-t border-mint-soft">
+            <div class="w-11 h-11 rounded-full bg-teal-deep text-white font-bold text-sm flex items-center justify-center ring-2 ring-white shrink-0">
+              {review.initials}
+            </div>
+            <div>
+              <p class="text-sm font-bold text-ink">{review.name}</p>
+              <p class="text-xs text-ink-muted">{review.visit}</p>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="https://www.facebook.com/profile.php?id=61590941371921&sk=reviews"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-teal-deep hover:text-teal-dark bg-mint-pale hover:bg-mint-soft px-5 py-3 rounded-xl transition-colors"
+      >
+        <span>Read all 46 reviews on Facebook</span>
+        <ExternalLink class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+---
+import { Star, CheckCircle2 } from 'lucide-astro';
+
+const highlights = [
+  'PhilHealth YAKAP & GAMOT Accredited — Free consultations, labs & up to ₱20,000/yr medicines*',
+  'Face-to-face ENT-HNS & Integrative Medicine clinics plus convenient Online Telemedicine',
+  'Active community health partner & host of "E-Konsulta mo kay Dok" every Sunday on 98.9 Nice FM',
+];
+---
+
+<section id="about" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 bg-mint-pale px-3.5 py-1.5 rounded-md mb-5">
+          <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+            About Our Clinic
+          </span>
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.15] text-ink">
+          Serving Antique with
+          <span class="block text-teal-deep">Heart Since 2004</span>
+        </h2>
+
+        <p class="mt-5 text-base leading-relaxed text-ink-muted">
+          Established in 2004 at Medicus Building, Brgy. Atabay, San Jose, Antique,{' '}
+          <strong class="font-semibold text-ink">FAMA ENT-HNS Medical Clinic</strong> provides
+          approachable, thorough medical care for patients of all ages. Led by{' '}
+          <strong class="font-semibold text-ink">Dr. Jessie Jemar V. Fama</strong> (ENT-HNS Specialist)
+          and <strong class="font-semibold text-ink">Dr. Jude Russ B. Fama</strong> (Integrative Medicine,
+          Oncology &amp; General Medicine), we combine specialist clinical care, online telemedicine,
+          and PhilHealth YAKAP accessibility so quality healthcare stays within reach of every family.
+        </p>
+
+        <ul class="mt-6 space-y-3">
+          {highlights.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-ink">
+              <CheckCircle2 class="w-5 h-5 text-teal-deep shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#appointment"
+            class="inline-flex items-center justify-center bg-teal-deep hover:bg-teal-dark text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-sm transition-all hover:shadow-md"
+          >
+            Schedule a Visit
+          </a>
+          <a
+            href="#team"
+            class="inline-flex items-center justify-center text-sm font-semibold text-teal-deep hover:text-teal-dark px-4 py-3.5 rounded-lg hover:bg-mint-pale transition-colors"
+          >
+            Meet Our Doctors →
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Circular Clinic Image with Official Rotating Seal -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[430px] lg:h-[430px]">
+          <!-- Subtle decorative ring -->
+          <div class="absolute -inset-3 rounded-full border border-mint-soft/80"></div>
+
+          <!-- Circular Real Clinic Outreach Image -->
+          <div class="w-full h-full rounded-full overflow-hidden shadow-xl shadow-teal-deep/10 ring-8 ring-mint-pale">
+            <img
+              src="/images/outreach-community-1.jpg"
+              alt="Dr. Jude Russ B. Fama during a community medical outreach event in Antique"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Circular Clinic Seal -->
+          <div
+            class="absolute -top-2 -right-2 sm:top-2 sm:right-2 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-mint-badge shadow-lg shadow-teal-deep/15 flex items-center justify-center"
+            aria-label="FAMA ENT-HNS Medical Clinic Est. 2004"
+          >
+            <svg viewBox="0 0 120 120" class="w-full h-full animate-slow-spin p-1.5">
+              <defs>
+                <path
+                  id="sealCirclePath"
+                  d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+                />
+              </defs>
+              <text
+                fill="#0E5A7A"
+                font-size="9.5"
+                font-weight="700"
+                letter-spacing="2.4"
+                font-family="Plus Jakarta Sans, sans-serif"
+              >
+                <textPath href="#sealCirclePath" startOffset="0%">
+                  FAMA ENT-HNS MEDICAL CLINIC • EST. 2004 •
+                </textPath>
+              </text>
+            </svg>
+            <!-- Center Official Clinic Logo -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white p-0.5 flex items-center justify-center shadow-xs overflow-hidden">
+                <img
+                  src="/images/fama-logo.jpg"
+                  alt="FAMA ENT-HNS Logo"
+                  class="w-full h-full rounded-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

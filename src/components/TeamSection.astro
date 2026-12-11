@@ -1,0 +1,119 @@
+---
+import { Star, Stethoscope, Phone, MessageCircle } from 'lucide-astro';
+
+const doctors = [
+  {
+    name: 'Dr. Jessie Jemar V. Fama',
+    shortName: 'Doc Jemar',
+    role: 'ENT-HNS Specialist',
+    credentials: 'Diseases of Ears, Nose & Throat — Head & Neck • Est. 2004',
+    bio: 'Provides thorough face-to-face ENT-HNS consultations and procedures — including impacted cerumen (earwax) removal, foreign body extraction, sinus, tonsil, throat, and sleep apnea care. Host of "E-Konsulta mo kay Dok" on 98.9 Nice FM.',
+    image: '/images/doc-jessie.jpg',
+    phoneDisplay: '0917-300-0763',
+    phoneHref: 'tel:+639173000763',
+    fbHandle: 'FB: Doc Fama',
+    ctaHref: '#appointment',
+    ctaLabel: 'Book with Doc Jemar',
+  },
+  {
+    name: 'Dr. Jude Russ B. Fama',
+    shortName: 'Doc Jude',
+    role: 'Integrative & General Medicine',
+    credentials: 'Integrative Medicine & Oncology • In-Clinic & Online Consults',
+    bio: 'Focuses on holistic Integrative Medicine, Oncology support, and General Medicine for chronic and everyday health needs — available both face-to-face at Medicus Bldg. and via convenient online consultations. Co-host of "E-Konsulta mo kay Dok".',
+    image: '/images/doc-jude.jpg',
+    phoneDisplay: '0992-554-1460',
+    phoneHref: 'tel:+639925541460',
+    fbHandle: 'FB: SB Doc Jude Fama',
+    ctaHref: '#appointment',
+    ctaLabel: 'Book with Doc Jude',
+  },
+  {
+    name: 'Clinic Care & Outreach Team',
+    shortName: 'Our Clinic Team',
+    role: 'PhilHealth YAKAP & Community Partners',
+    credentials: 'Medicus Bldg., San Jose, Antique • 98.9 Nice FM',
+    bio: 'Our friendly front-desk and PhilHealth YAKAP coordinators guide every patient through eGOVPH enrollment, First Patient Encounters, free medical missions, and Sunday radio health discussions alongside Antique Medical Society guest physicians.',
+    image: '/images/outreach-community-2.jpg',
+    phoneDisplay: 'Facebook Messenger',
+    phoneHref: 'https://www.facebook.com/messages/t/61590941371921/',
+    external: true,
+    fbHandle: '100% Recommended Staff',
+    ctaHref: 'https://www.facebook.com/messages/t/61590941371921/',
+    ctaLabel: 'Message Our Clinic',
+  },
+];
+---
+
+<section id="team" class="py-20 lg:py-28 bg-mint-pale">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-xl">
+        <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-md shadow-xs mb-4">
+          <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+            Meet Our Doctors &amp; Team
+          </span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
+          Dedicated Physicians Who Truly Listen
+        </h2>
+      </div>
+      <p class="text-sm text-ink-muted max-w-md">
+        Patients consistently highlight our doctors' clear, thorough explanations and our clinic
+        staff's warm, accommodating service in San Jose, Antique.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      {doctors.map((doc) => (
+        <article class="group bg-white rounded-3xl overflow-hidden border border-mint-soft shadow-xs hover:shadow-xl hover:shadow-teal-deep/8 transition-all duration-300 flex flex-col">
+          <div class="aspect-[4/4] overflow-hidden bg-teal-deep/10">
+            <img
+              src={doc.image}
+              alt={`${doc.name} — ${doc.role}`}
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-deep">
+              {doc.role}
+            </span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-1">{doc.name}</h3>
+            <p class="inline-flex items-start gap-1.5 text-xs font-medium text-ink-muted mt-2">
+              <Stethoscope class="w-4 h-4 text-teal-deep shrink-0 mt-0.5" />
+              <span>{doc.credentials}</span>
+            </p>
+            <p class="text-sm leading-relaxed text-ink-muted mt-3 flex-1">
+              {doc.bio}
+            </p>
+
+            <!-- Direct Contact Strip -->
+            <div class="mt-4 pt-4 border-t border-mint-soft/80 flex items-center justify-between text-xs text-ink-muted">
+              <a
+                href={doc.phoneHref}
+                target={doc.external ? '_blank' : undefined}
+                rel={doc.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center gap-1.5 font-semibold text-teal-deep hover:underline"
+              >
+                {doc.external ? <MessageCircle class="w-3.5 h-3.5" /> : <Phone class="w-3.5 h-3.5" />}
+                <span>{doc.phoneDisplay}</span>
+              </a>
+              <span class="font-medium">{doc.fbHandle}</span>
+            </div>
+
+            <a
+              href={doc.ctaHref}
+              target={doc.external ? '_blank' : undefined}
+              rel={doc.external ? 'noopener noreferrer' : undefined}
+              class="mt-4 inline-flex items-center justify-center w-full py-2.5 rounded-lg bg-mint-pale hover:bg-teal-deep text-teal-deep hover:text-white text-xs font-bold transition-colors"
+            >
+              {doc.ctaLabel}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

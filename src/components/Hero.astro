@@ -1,0 +1,131 @@
+---
+import { Phone, Plus, Star, MapPin } from 'lucide-astro';
+---
+
+<section id="home" class="relative overflow-hidden bg-gradient-to-br from-[#E6F4F9] via-[#F2F9FC] to-[#E1F1F7]">
+  <!-- Subtle decorative ambient accents -->
+  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal-mid/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+
+  <!-- Content container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-28 lg:pt-12 lg:pb-32">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left: Signature Curved Hero Card -->
+      <div class="lg:col-span-6 relative">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl rounded-tr-[96px] sm:rounded-tr-[135px] px-7 py-10 sm:px-11 sm:py-12 lg:pr-14 shadow-xl shadow-teal-deep/8 border border-mint-soft">
+          <!-- Eyebrow pill -->
+          <div class="inline-flex items-center gap-2 bg-mint-pale border border-mint-soft px-3.5 py-1.5 rounded-md mb-6">
+            <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+            <span class="text-[11px] font-bold tracking-[0.13em] uppercase text-teal-deep">
+              PhilHealth YAKAP Accredited • Est. 2004
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-medium leading-[1.1] tracking-tight text-ink">
+            Trusted ENT-HNS &amp;
+            <span class="block text-teal-deep mt-1">Integrative Care</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mt-5 text-base sm:text-[17px] leading-relaxed text-ink-muted max-w-md">
+            Specialist Ear, Nose, Throat, Head &amp; Neck care, Integrative &amp; General Medicine,
+            and PhilHealth YAKAP benefits at{' '}
+            <strong class="font-semibold text-ink">FAMA ENT-HNS Medical Clinic</strong>.
+          </p>
+
+          <!-- Address Pill -->
+          <div class="mt-4 inline-flex items-start gap-2 text-xs font-medium text-ink-muted">
+            <MapPin class="w-4 h-4 text-teal-deep shrink-0 mt-0.5" />
+            <span>Rm. 107, 2nd Flr. &amp; Ground Flr., Medicus Bldg., Atabay, San Jose, Antique</span>
+          </div>
+
+          <!-- CTA Row -->
+          <div class="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
+            <a
+              href="#appointment"
+              class="inline-flex items-center justify-center bg-teal-deep hover:bg-teal-dark text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
+            >
+              Book Consultation
+            </a>
+
+            <a
+              href="tel:+639173000763"
+              class="inline-flex items-center gap-3 group"
+            >
+              <span class="w-10 h-10 rounded-full bg-mint-pale border border-mint-soft flex items-center justify-center text-teal-deep shadow-xs group-hover:bg-teal-deep group-hover:text-white transition-colors">
+                <Phone class="w-4 h-4" />
+              </span>
+              <div class="flex flex-col leading-tight">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Call Clinic</span>
+                <span class="text-sm sm:text-base font-semibold text-ink group-hover:text-teal-deep transition-colors">
+                  0917-300-0763
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Official Clinic Visual Showcase + Social Proof Badge -->
+      <div class="lg:col-span-6 space-y-5">
+        <!-- Official Clinic Cover Banner -->
+        <div class="rounded-3xl overflow-hidden shadow-xl shadow-teal-deep/12 border-4 border-white bg-teal-deep">
+          <img
+            src="/images/fama-cover.jpg"
+            alt="FAMA ENT-HNS Medical Clinic banner featuring Dr. Jessie Jemar V. Fama, Dr. Jude Russ B. Fama, and PhilHealth YAKAP accreditation"
+            class="w-full h-auto object-cover"
+            loading="eager"
+          />
+        </div>
+
+        <!-- Bottom Row: Real Clinic Team Photo + Floating Circular Social Proof Badge -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+          <div class="sm:col-span-7 relative rounded-2xl overflow-hidden shadow-lg shadow-teal-deep/10 border-4 border-white h-48 sm:h-52">
+            <img
+              src="/images/outreach-yakap.jpg"
+              alt="Dr. Jude Russ B. Fama and clinic coordinator beside the FAMA ENT-HNS PhilHealth YAKAP banner"
+              class="w-full h-full object-cover object-[50%_46%]"
+              loading="eager"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-dark/85 via-teal-dark/35 to-transparent px-4 py-3">
+              <p class="text-xs font-bold text-white">PhilHealth YAKAP &amp; GAMOT Accredited</p>
+              <p class="text-[11px] text-mint-soft/90">Free Consults, Labs &amp; up to ₱20,000 Meds*</p>
+            </div>
+          </div>
+
+          <div class="sm:col-span-5 flex justify-center">
+            <div class="bg-white rounded-full w-44 h-44 sm:w-48 sm:h-48 shadow-xl shadow-teal-deep/10 border border-mint-soft flex flex-col items-center justify-center text-center p-4">
+              <span class="font-serif text-3xl sm:text-[34px] font-semibold text-teal-deep leading-none">
+                100%
+              </span>
+              <span class="text-xs font-medium text-ink-muted leading-snug mt-1.5 max-w-[130px]">
+                Recommended by 46 Verified Reviews
+              </span>
+              <div class="flex items-center justify-center -space-x-2 mt-3">
+                <img
+                  src="/images/doc-jessie.jpg"
+                  alt="Dr. Jessie Jemar V. Fama"
+                  class="w-8 h-8 rounded-full object-cover object-top ring-2 ring-white"
+                />
+                <img
+                  src="/images/doc-jude.jpg"
+                  alt="Dr. Jude Russ B. Fama"
+                  class="w-8 h-8 rounded-full object-cover object-top ring-2 ring-white"
+                />
+                <img
+                  src="/images/fama-logo.jpg"
+                  alt="FAMA ENT-HNS Clinic Seal"
+                  class="w-8 h-8 rounded-full object-cover ring-2 ring-white"
+                />
+                <span class="w-8 h-8 rounded-full bg-mint-badge text-teal-deep ring-2 ring-white flex items-center justify-center">
+                  <Plus class="w-4 h-4 stroke-[2.5]" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

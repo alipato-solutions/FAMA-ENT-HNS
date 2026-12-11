@@ -1,0 +1,52 @@
+---
+import { Award, ThumbsUp, HeartPulse, Users } from 'lucide-astro';
+
+const stats = [
+  {
+    value: 'Est. 2004',
+    label: '20+ Years of Service',
+    description: 'Over two decades of trusted ENT-HNS and medical care in San Jose, Antique.',
+    icon: 'award',
+  },
+  {
+    value: '100%',
+    label: 'Patient Recommendation',
+    description: '46 verified Facebook reviews praising attentive doctors and accommodating staff.',
+    icon: 'thumbs',
+  },
+  {
+    value: '₱20,000',
+    label: 'Free Annual Medicines*',
+    description: 'PhilHealth YAKAP & GAMOT accredited — free consultations, labs, and prescriptions.',
+    icon: 'heart',
+  },
+  {
+    value: '1.4K+',
+    label: 'Community Followers',
+    description: 'Daily schedule updates, online telemedicine, and weekly 98.9 Nice FM health shows.',
+    icon: 'users',
+  },
+];
+---
+
+<section class="relative z-20 -mt-16 sm:-mt-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl shadow-teal-deep/8 border border-mint-soft/70 p-4 sm:p-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-mint-pale rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-mint-soft">
+      {stats.map((stat) => (
+        <div class="px-6 py-7 text-center flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full bg-mint-soft text-teal-deep flex items-center justify-center mb-4">
+            {stat.icon === 'award' && <Award class="w-6 h-6" />}
+            {stat.icon === 'thumbs' && <ThumbsUp class="w-6 h-6" />}
+            {stat.icon === 'heart' && <HeartPulse class="w-6 h-6" />}
+            {stat.icon === 'users' && <Users class="w-6 h-6" />}
+          </div>
+          <p class="font-serif text-3xl font-semibold text-ink tracking-tight">{stat.value}</p>
+          <p class="text-sm font-bold text-ink mt-1">{stat.label}</p>
+          <p class="text-xs leading-relaxed text-ink-muted mt-2 max-w-[210px]">
+            {stat.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

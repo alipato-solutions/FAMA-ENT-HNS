@@ -1,0 +1,153 @@
+---
+const messengerUrl = 'https://www.facebook.com/messages/t/61590941371921/';
+const facebookPageUrl = 'https://www.facebook.com/profile.php?id=61590941371921';
+
+const quickLinks = [
+  {
+    label: 'Check Today’s Schedule on FB',
+    href: facebookPageUrl,
+    external: true,
+  },
+  {
+    label: 'Dr. Jessie Fama • 0917-300-0763',
+    href: 'tel:+639173000763',
+    external: false,
+  },
+  {
+    label: 'Dr. Jude Fama • 0992-554-1460',
+    href: 'tel:+639925541460',
+    external: false,
+  },
+];
+---
+
+<div id="messenger-widget" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
+  <!-- Expandable Quick-Contact Popover -->
+  <div
+    id="msg-popover"
+    class="hidden w-[310px] sm:w-[340px] rounded-2xl bg-white shadow-2xl shadow-teal-deep/20 border border-mint-soft overflow-hidden origin-bottom-right transition-all"
+    role="dialog"
+    aria-label="Message FAMA ENT-HNS Medical Clinic"
+  >
+    <!-- Header -->
+    <div class="bg-teal-deep text-white px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
+          <img
+            src="/images/fama-logo.jpg"
+            alt="FAMA ENT-HNS Logo"
+            class="w-full h-full rounded-full object-cover"
+          />
+          <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-teal-deep"></span>
+        </div>
+        <div>
+          <p class="font-serif text-base font-semibold leading-tight">FAMA ENT-HNS Clinic</p>
+          <p class="text-[11px] text-mint-soft/85 mt-0.5">San Jose, Antique • Messenger &amp; Phone</p>
+        </div>
+      </div>
+
+      <button
+        id="msg-close-btn"
+        type="button"
+        class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+        aria-label="Close clinic chat"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Chat Bubble Body -->
+    <div class="p-4 bg-mint-pale/70 space-y-3">
+      <div class="bg-white rounded-2xl rounded-tl-sm p-3.5 shadow-xs border border-mint-soft text-xs sm:text-sm text-ink leading-relaxed">
+        Welcome to <strong class="font-semibold">FAMA ENT-HNS Medical Clinic</strong>! Message us a
+        day ahead to confirm our doctors' daily clinic schedule or inquire about PhilHealth YAKAP.
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-ink-muted px-1">
+          Quick Actions
+        </p>
+        {quickLinks.map((item) => (
+          <a
+            href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+            class="flex items-center justify-between gap-2 w-full bg-white hover:bg-mint-soft/60 border border-mint-soft rounded-xl px-3.5 py-2.5 text-xs font-semibold text-ink hover:text-teal-deep transition-colors"
+          >
+            <span>{item.label}</span>
+            <span class="text-teal-deep">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Direct Messenger Footer -->
+    <div class="p-3.5 bg-white border-t border-mint-soft">
+      <a
+        href={messengerUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 bg-[#0084FF] hover:bg-[#0073E6] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2Zm5.99 7.45-2.94 4.66c-.47.74-1.47.92-2.17.39l-2.34-1.76a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.69-.64l2.94-4.66c.47-.74 1.47-.92 2.17-.39l2.34 1.76c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.19.69.64Z" />
+        </svg>
+        <span>Message on Facebook</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Pill + Circle Trigger -->
+  <div class="flex items-center gap-2.5">
+    <span
+      id="msg-tooltip"
+      class="hidden sm:inline-flex items-center gap-2 bg-white text-ink text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg shadow-teal-deep/12 border border-mint-soft"
+    >
+      <span class="w-2 h-2 rounded-full bg-[#0084FF]"></span>
+      Message Clinic
+    </span>
+
+    <button
+      id="msg-toggle-btn"
+      type="button"
+      class="relative w-14 h-14 rounded-full bg-[#0084FF] hover:bg-[#0073E6] text-white shadow-xl shadow-[#0084FF]/35 flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+      aria-label="Open FAMA ENT-HNS Messenger Chat"
+      aria-expanded="false"
+      aria-controls="msg-popover"
+    >
+      <!-- Subtle pulse ring -->
+      <span class="absolute inset-0 rounded-full bg-[#0084FF] animate-ping opacity-25 pointer-events-none"></span>
+
+      <svg class="relative w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2Zm5.99 7.45-2.94 4.66c-.47.74-1.47.92-2.17.39l-2.34-1.76a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.69-.64l2.94-4.66c.47-.74 1.47-.92 2.17-.39l2.34 1.76c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.19.69.64Z" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('msg-toggle-btn');
+  const closeBtn = document.getElementById('msg-close-btn');
+  const popover = document.getElementById('msg-popover');
+  const tooltip = document.getElementById('msg-tooltip');
+
+  function setOpen(open: boolean) {
+    popover?.classList.toggle('hidden', !open);
+    tooltip?.classList.toggle('sm:inline-flex', !open);
+    toggleBtn?.setAttribute('aria-expanded', String(open));
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isClosed = popover?.classList.contains('hidden');
+    setOpen(Boolean(isClosed));
+  });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>

@@ -1,0 +1,134 @@
+---
+import { Phone, MapPin, Calendar, MessageCircle, Radio } from 'lucide-astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-teal-dark text-white pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Official FAMA ENT-HNS Brand -->
+      <div class="lg:col-span-4">
+        <a href="#home" class="inline-flex items-center gap-3">
+          <img
+            src="/images/fama-logo.jpg"
+            alt="FAMA ENT-HNS Medical Clinic official logo"
+            class="w-12 h-12 rounded-full object-cover ring-2 ring-mint-badge/60 bg-white"
+          />
+          <div class="flex flex-col leading-none">
+            <span class="font-serif text-xl font-bold text-white">FAMA ENT-HNS</span>
+            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-mint-badge mt-1">
+              Medical Clinic • Est. 2004
+            </span>
+          </div>
+        </a>
+
+        <p class="mt-4 text-sm leading-relaxed text-mint-soft/80 max-w-sm">
+          Trusted ENT-HNS specialist care, Integrative &amp; General Medicine, online telemedicine
+          consultations, and PhilHealth YAKAP &amp; GAMOT accredited services in San Jose, Antique.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <a
+            href="#appointment"
+            class="inline-flex items-center gap-2 bg-mint-badge hover:bg-mint-soft text-teal-dark text-xs font-bold px-4 py-2.5 rounded-lg transition-colors"
+          >
+            <Calendar class="w-4 h-4" />
+            <span>Book Consultation</span>
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61590941371921"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
+          >
+            <MessageCircle class="w-4 h-4" />
+            <span>Facebook Page</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="lg:col-span-2">
+        <h3 class="font-sans text-xs font-bold uppercase tracking-[0.16em] text-mint-badge mb-4">
+          Clinic Links
+        </h3>
+        <ul class="space-y-2.5 text-sm text-mint-soft/80">
+          <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Medical Services</a></li>
+          <li><a href="#why-us" class="hover:text-white transition-colors">PhilHealth YAKAP</a></li>
+          <li><a href="#team" class="hover:text-white transition-colors">Our Doctors</a></li>
+          <li><a href="#reviews" class="hover:text-white transition-colors">Patient Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-3">
+        <h3 class="font-sans text-xs font-bold uppercase tracking-[0.16em] text-mint-badge mb-4">
+          Services &amp; Programs
+        </h3>
+        <ul class="space-y-2.5 text-sm text-mint-soft/80">
+          <li><a href="#services" class="hover:text-white transition-colors">ENT-HNS Specialist Care</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Earwax &amp; Foreign Body Removal</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Integrative &amp; General Medicine</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Online Telemedicine Consults</a></li>
+          <li><a href="#why-us" class="hover:text-white transition-colors">PhilHealth YAKAP &amp; GAMOT</a></li>
+          <li><a href="#why-us" class="hover:text-white transition-colors">Free Cancer Screening*</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="lg:col-span-3">
+        <h3 class="font-sans text-xs font-bold uppercase tracking-[0.16em] text-mint-badge mb-4">
+          Visit or Contact Us
+        </h3>
+        <ul class="space-y-3 text-sm text-mint-soft/80">
+          <li class="flex items-start gap-2.5">
+            <MapPin class="w-4 h-4 text-mint-badge shrink-0 mt-0.5" />
+            <span>Rm. 107, 2nd Flr. &amp; Ground Flr., Medicus Bldg., T.A. Fornier St., Atabay, San Jose, Antique</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Phone class="w-4 h-4 text-mint-badge shrink-0" />
+            <a href="tel:+639173000763" class="hover:text-white transition-colors">
+              0917-300-0763 (Dr. Jessie Fama)
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Phone class="w-4 h-4 text-mint-badge shrink-0" />
+            <a href="tel:+639925541460" class="hover:text-white transition-colors">
+              0992-554-1460 (Dr. Jude Fama)
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Radio class="w-4 h-4 text-mint-badge shrink-0 mt-0.5" />
+            <span>E-Konsulta mo kay Dok — Sundays 12:00 NN on 98.9 Nice FM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-7 pb-12 sm:pb-6 sm:pr-44 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mint-soft/65">
+      <p>© {year} FAMA ENT-HNS Medical Clinic. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a
+          href="https://www.facebook.com/profile.php?id=61590941371921"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Official Facebook Page
+        </a>
+        <a
+          href="https://www.facebook.com/messages/t/61590941371921/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Facebook Messenger
+        </a>
+        <a href="#appointment" class="hover:text-white transition-colors">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</footer>

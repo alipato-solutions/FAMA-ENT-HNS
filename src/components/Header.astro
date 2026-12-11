@@ -1,0 +1,149 @@
+---
+import { Calendar, Menu, X, Phone } from 'lucide-astro';
+
+const navLinks = [
+  { label: 'Home', href: '#home', active: true },
+  { label: 'Services', href: '#services' },
+  { label: 'PhilHealth YAKAP', href: '#why-us' },
+  { label: 'About', href: '#about' },
+  { label: 'Doctors', href: '#team' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'Contact', href: '#appointment' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-mint-soft/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Official FAMA ENT-HNS Logo -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="FAMA ENT-HNS Medical Clinic Home">
+        <img
+          src="/images/fama-logo.jpg"
+          alt="FAMA ENT-HNS Medical Clinic official seal"
+          class="w-11 h-11 rounded-full object-cover ring-2 ring-mint-soft group-hover:ring-teal-deep transition-all shadow-xs shrink-0"
+        />
+        <div class="flex flex-col leading-none whitespace-nowrap">
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink">
+            FAMA ENT-HNS
+          </span>
+          <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-ink-muted mt-1">
+            Medical Clinic • Est. 2004
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden xl:flex items-center gap-0.5" aria-label="Primary">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors',
+              link.active
+                ? 'bg-mint-soft text-teal-deep font-semibold'
+                : 'text-ink/80 hover:text-teal-deep hover:bg-mint-pale',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <a
+          href="tel:+639173000763"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:text-teal-dark px-2.5 py-2 whitespace-nowrap"
+        >
+          <Phone class="w-4 h-4 shrink-0" />
+          <span>0917-300-0763</span>
+        </a>
+        <a
+          href="#appointment"
+          class="inline-flex items-center gap-2 bg-teal-deep hover:bg-teal-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition-all hover:shadow-md whitespace-nowrap"
+        >
+          <Calendar class="w-4 h-4 shrink-0" />
+          <span>Book Consultation</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-ink hover:bg-mint-pale transition-colors"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <Menu id="menu-open-icon" class="w-6 h-6" />
+        <X id="menu-close-icon" class="w-6 h-6 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="hidden xl:hidden border-t border-mint-soft bg-white">
+    <div class="px-4 pt-3 pb-5 space-y-1.5">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors mobile-nav-link',
+            link.active
+              ? 'bg-mint-soft text-teal-deep font-semibold'
+              : 'text-ink/80 hover:bg-mint-pale hover:text-teal-deep',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-3 border-t border-mint-soft flex flex-col gap-2.5">
+        <a
+          href="tel:+639173000763"
+          class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-teal-deep bg-mint-pale py-2.5 rounded-lg"
+        >
+          <Phone class="w-4 h-4" />
+          <span>ENT Clinic: 0917-300-0763</span>
+        </a>
+        <a
+          href="tel:+639925541460"
+          class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-teal-deep bg-mint-pale py-2.5 rounded-lg"
+        >
+          <Phone class="w-4 h-4" />
+          <span>Integrative Med: 0992-554-1460</span>
+        </a>
+        <a
+          href="#appointment"
+          class="inline-flex items-center justify-center gap-2 bg-teal-deep text-white text-sm font-semibold py-3 rounded-lg mobile-nav-link"
+        >
+          <Calendar class="w-4 h-4" />
+          <span>Book Consultation</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-open-icon');
+  const closeIcon = document.getElementById('menu-close-icon');
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden', isHidden);
+    closeIcon?.classList.toggle('hidden', !isHidden);
+    btn.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
